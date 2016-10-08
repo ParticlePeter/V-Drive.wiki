@@ -12,10 +12,10 @@ Meta struct this is NOT disabled so that the vulkan state struct can be passed i
 Meta structs have an opCall taking ref of vulkan state struct and returning a ref to itself.
 
 `
-Meta_Struct meta( vulkan_state );  // or: Meta_Struct meta = vulkan_state )
+Meta_Struct meta( vulkan_state );
 // or
-Meta_Struct meta;                  // initialization can be delayed
-meta( vulkan_state );              // or: meta = vulkan_state; // but function chaining would not work! )
+Meta_Struct meta; // delayed initialization
+meta( vulkan_state );
 `
 
 createMetaStruct functions exist if (a part of, see bellow) the meta struct can be completely initialized and vulkan resources created. First parameter then would be a vulkan state struct, and function returns the meta struct.
