@@ -11,10 +11,11 @@ Each meta struct must be initialized with a vulkan (state) struct, which (curren
 Meta struct this is NOT disabled so that the vulkan state struct can be passed in at a different place and time than at construction, but to function at all, first thing MUST be to pass in the vulkan state struct.
 Meta structs have an opCall taking ref of vulkan state struct and returning a ref to itself.
 
-Meta_Struct meta( vulkan_state );        // also possible: Meta_Struct meta = vulkan_state )
+`Meta_Struct meta( vulkan_state );        // also possible: Meta_Struct meta = vulkan_state )`
 or
-Meta_Struct meta;                        // initialization can be delayed
+`Meta_Struct meta;                        // initialization can be delayed
 meta( vulkan_state );                    // also possible: meta = vulkan_state; // but function chaining would not work! )
+`
 
 createMetaStruct functions exist if (a part of, see bellow) the meta struct can be completely initialized and vulkan resources created. First parameter then would be a vulkan state struct, and function returns the meta struct.
 
@@ -29,11 +30,12 @@ destroyResources functions exist to destroy the vulkan resources in the meta str
 Example Meta_Image:
 The Meta_Image Struct groups a VkImage and CreatInfo, VkImageView and -CreateInfo as well as owned memory or a pointer to shared memory. To be able to create an VkImageView, the VkImage must be bound to some VkMemory and to be able to create and bind the memory the VkImage must exist first.
 
-Meta_Image image = vulkan_state;
-image
+Meta_Image image;
+`image( vulkan_state )
   .create( format, extent, usage, sample_count )    // simple 2D image with 1 mip map and 1 layer, overloads exist
   .createMemory( memory_property_flags )            // creates a owned, not shared memory object
   .createView( image_subresource_range );           // mimics the underlying image as close as possible
+`
 
 At the end of usage:
-image.destroyResources;   
+`image.destroyResources;`   
