@@ -10,11 +10,12 @@ With functions, taking a ref to a particular meta struct as first parameter obje
 Each meta struct must be initialized with a vulkan (state) struct, which (currently) holds VkInstance, Vk(Physical)Device (and its Memory Properties) one graphic queue and one compute queue.
 Meta struct this is NOT disabled so that the vulkan state struct can be passed in at a different place and time than at construction, but to function at all, first thing MUST be to pass in the vulkan state struct.
 Meta structs have an opCall taking ref of vulkan state struct and returning a ref to itself.
+
 `
-Meta_Struct meta( vulkan_state );        // also possible: Meta_Struct meta = vulkan_state )`
+Meta_Struct meta( vulkan_state );  // or: Meta_Struct meta = vulkan_state )
 // or
-Meta_Struct meta;                        // initialization can be delayed
-meta( vulkan_state );                    // also possible: meta = vulkan_state; // but function chaining would not work! )
+Meta_Struct meta;                  // initialization can be delayed
+meta( vulkan_state );              // or: meta = vulkan_state; // but function chaining would not work! )
 `
 
 createMetaStruct functions exist if (a part of, see bellow) the meta struct can be completely initialized and vulkan resources created. First parameter then would be a vulkan state struct, and function returns the meta struct.
