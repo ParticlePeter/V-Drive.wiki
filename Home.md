@@ -7,7 +7,7 @@ Beginning with some Notes:
 API-Concept:
 Meta structures which hold required vulkan info and other data for resource creation and the resources themselves.
 With functions, taking a ref to a particular meta struct as first parameter object methods are faked with UFCS. The same ref to that struct is returned and function chaining for editing and constructing is possible.
-Each meta struct must be initialized with a vulkan (state) struct, which (currently) holds VkInstance, Vk(Physical)Device (and its Memory Properties) one graphic queue and one compute queue.
+Each meta struct must be initialized with a vulkan (state) struct, which (currently) holds VkInstance, Vk(Physical)Device (and its Memory Properties).
 Meta struct this is NOT disabled so that the vulkan state struct can be passed in at a different place and time than at construction, but to function at all, first thing MUST be to pass in the vulkan state struct.
 Meta structs have an opCall taking ref of vulkan state struct and returning a ref to itself.
 
